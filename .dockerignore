@@ -1,0 +1,17 @@
+**/node_modules
+**/.next
+**/__pycache__
+**/*.pyc
+**/.venv
+**/venv
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/dist
+**/build
+**/coverage
+**/.env
+backend/storage/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/vectors/.gitkeep
+.git

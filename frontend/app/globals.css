@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f4f7fb;
+  --background-alt: #edf3f8;
+  --foreground: #0f172a;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-soft: rgba(255, 255, 255, 0.62);
+  --surface-strong: rgba(255, 255, 255, 0.88);
+  --surface-elevated: rgba(255, 255, 255, 0.96);
+  --border: rgba(15, 23, 42, 0.08);
+  --muted: #5b6475;
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.12);
+  --accent-contrast: #ffffff;
+  --success: #15803d;
+  --danger: #b91c1c;
+}
+
+html[data-theme="dark"] {
+  --background: #08111f;
+  --background-alt: #0b1629;
+  --foreground: #e5eef7;
+  --surface: rgba(8, 17, 31, 0.72);
+  --surface-soft: rgba(12, 22, 39, 0.58);
+  --surface-strong: rgba(10, 18, 33, 0.9);
+  --surface-elevated: rgba(15, 23, 42, 0.96);
+  --border: rgba(148, 163, 184, 0.14);
+  --muted: #90a3b8;
+  --accent: #22c55e;
+  --accent-soft: rgba(34, 197, 94, 0.15);
+  --accent-contrast: #062112;
+  --success: #4ade80;
+  --danger: #f87171;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.12), transparent 26%),
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.1), transparent 22%),
+    linear-gradient(180deg, var(--background) 0%, var(--background-alt) 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+}
+
+[dir="rtl"] {
+  font-family: var(--font-urdu), var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(34, 197, 94, 0.24);
+  color: var(--foreground);
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+}
+
+.glass-panel {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+
+.ring-soft {
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.08);
+}

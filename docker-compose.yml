@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: ai-study-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ai_study_assistant
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_v2:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_study_assistant"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-study-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: ai-study-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/ai_study_assistant
+      BACKEND_URL: http://localhost:8000
+      FRONTEND_ORIGIN: http://localhost:3000
+      STORAGE_DIR: /app/backend/storage
+      UPLOAD_DIR: /app/backend/storage/uploads
+      VECTOR_DIR: /app/backend/storage/vectors
+      REDIS_URL: redis://redis:6379/0
+      NIM_API_URL: ${NIM_API_URL:-}
+      NIM_API_KEY: ${NIM_API_KEY:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      APP_ENV: production
+      AUTO_CREATE_DB: "true"
+    volumes:
+      - backend_storage:/app/backend/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    container_name: ai-study-frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      NEXT_PUBLIC_BACKEND_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data_v2:
+  redis_data:
+  backend_storage:
